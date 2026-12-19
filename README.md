@@ -29,6 +29,11 @@ const translator = short.createTranslator(); // Default is flickrBase58
 translator.generate(); // mhvXdrZT4jP5T8vBxuvm75
 ```
 
+## v7.0.0
+- Requires Node.js 20.19.0 or later.
+- Publishes both CommonJS and ES module builds.
+- Throws instead of silently truncating IDs that decode to more than 128 bits.
+- Uses [Changesets](https://github.com/changesets/changesets) to manage releases and the changelog.
 
 ## v6.0.0
 - Uses [`crypto.randomUUID`](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/randomUUID) by default.
@@ -108,6 +113,10 @@ translator.validate(shortId, true);  // true if valid
 translator.validate('0000000000000000000000', true); // false
 ```
 
+An ID that decodes to a value larger than 128 bits cannot represent a UUID.
+In v7.0.0 and later, `toUUID` throws an error for these out-of-range IDs
+instead of silently truncating them.
+
 #### Plain UUIDs
 ```js
 // Each translator also exposes the uuid function it uses to generate UUIDs
@@ -167,8 +176,11 @@ versioning and `CHANGELOG.md` updates in the same step.
 
 ## Support
 
-short-uuid [6.x](https://github.com/oculus42/short-uuid/blob/v6.0.0/README.md)
-and later is tested on Node 14.17.x and later.
+short-uuid 7.x requires Node.js 20.19.0 or later and is tested on Node.js
+20.19, 22, 24, and 26.
+
+Use short-uuid [6.x](https://github.com/oculus42/short-uuid/blob/v6.0.0/README.md)
+for older Node.js releases.
 
 ## Notes
 Documentation updates from [thadeucity](https://github.com/thadeucity)
