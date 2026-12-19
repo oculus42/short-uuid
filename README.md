@@ -1,8 +1,8 @@
 # short-uuid
 
 [![npm](https://img.shields.io/npm/v/short-uuid.svg)](https://www.npmjs.com/package/short-uuid)
-[![Code Climate](https://codeclimate.com/github/oculus42/short-uuid/badges/gpa.svg)](https://codeclimate.com/github/oculus42/short-uuid)
-[![Test Coverage](https://codeclimate.com/github/oculus42/short-uuid/badges/coverage.svg)](https://codeclimate.com/github/oculus42/short-uuid/coverage)
+[![Node.js CI](https://github.com/oculus42/short-uuid/actions/workflows/node.js.yml/badge.svg?branch=develop)](https://github.com/oculus42/short-uuid/actions/workflows/node.js.yml)
+[![Test Coverage](https://qlty.sh/gh/oculus42/projects/short-uuid/coverage.svg)](https://qlty.sh/gh/oculus42/projects/short-uuid)
 
 Generate and translate standard UUIDs into shorter - or just *different* - formats and back.
 
@@ -40,8 +40,7 @@ translator.generate(); // mhvXdrZT4jP5T8vBxuvm75
 - 🛑 Removes the `new` method in favor of existing `generate`.
 - 🛑 Removes the `uuid` method on the default export (previously imported from uuid/v4).
 - 🛑 Removes `createTranslator` as default export.
-- 🛑 The default `generate` method assumes crypto.randomUUID is available and may error prior to Node 18.
-- ⚠️ Node 18 and lower may require passing a `uuid` generator to the translator.
+- 🛑 The default `generate` method assumes crypto.randomUUID is available.
 
 ### Usage Details
 
@@ -54,7 +53,7 @@ By default, shortened values are padded for consistent length. This can be disab
 
 As of 6.0.0, short-uuid uses the native `crypto.randomUUID` method to generate UUIDs.
 It can also accept alternative UUID generators, such as [uuidv7](https://www.npmjs.com/package/uuidv7).
-Node 14.17.0 and later support `crypto.randomUUID`, but may require passing the UUID generator to the translator.
+short-uuid requires Node 20.19.0 or later.
 
 #### Creating Translators
 ```js
