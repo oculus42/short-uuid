@@ -1,6 +1,6 @@
-import { createTranslator } from "./convertor";
+import { createTranslator } from "./convertor.ts";
 
-import { Translator } from "./types";
+import { Translator } from "./types.ts";
 
 let quickTranslate: Translator;
 

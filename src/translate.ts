@@ -1,4 +1,4 @@
-import type { Config, SUUID, UUID } from './types';
+import type { Config, SUUID, UUID } from './types.ts';
 
 /**
  * Translate back to hex and into UUID format with dashes

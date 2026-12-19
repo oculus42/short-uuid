@@ -1,7 +1,7 @@
 
-import { Config, SUUID } from './types';
+import { Config, SUUID } from './types.ts';
 
-import { restoreUUID } from './translate';
+import { restoreUUID } from './translate.ts';
 
 // Adapted from UUID validate.ts
 // https://github.com/uuidjs/uuid/blob/main/src/regex.ts

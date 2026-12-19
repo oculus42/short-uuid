@@ -1,5 +1,5 @@
 
-import { flickrBase58 } from "./constants";
+import { flickrBase58 } from "./constants.ts";
 
 export default {
   consistentLength: true,

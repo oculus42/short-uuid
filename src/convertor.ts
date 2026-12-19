@@ -1,11 +1,11 @@
 import anyBase from "any-base";
 
-import type { Config, UUID, SUUID, Translator, TranslatorOptions } from "./types";
+import type { Config, UUID, SUUID, Translator, TranslatorOptions } from "./types.ts";
 
-import defaultConfig from "./config";
-import {calculateMaxLength, checkForDuplicates } from "./utilities";
-import validate from "./validate";
-import { shortenUUID, restoreUUID } from "./translate";
+import defaultConfig from "./config.ts";
+import {calculateMaxLength, checkForDuplicates } from "./utilities.ts";
+import validate from "./validate.ts";
+import { shortenUUID, restoreUUID } from "./translate.ts";
 
 const createTranslatorFromOptions = (options:TranslatorOptions = {}):Translator => {
   const setup = {

@@ -1,4 +1,4 @@
-module.exports = [
+export default [
   {
     uuid25: '0000000000000000000000000',
     hyphenated: '00000000-0000-0000-0000-000000000000',

@@ -3,11 +3,12 @@
   "version": "6.0.3",
   "description": "Create and translate standard UUIDs with shorter formats.",
   "main": "dist/index.js",
+  "type": "module",
   "typings": "index.d.ts",
   "scripts": {
     "build": "tsc",
     "coverage": "nyc --reporter=lcov --reporter=text-summary npm run test",
-    "test": "tsc && npx tape test/**/*.js"
+    "test": "tsc && node test/index.js"
   },
   "engines": {
     "node": ">=14.17.0"

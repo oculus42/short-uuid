@@ -1,0 +1,17 @@
+{
+//  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "target": "es2022", // Or a recent ES version
+    "module": "nodenext", // or "esnext", "es2022", etc.
+    "moduleResolution": "nodenext", // or "bundler"
+    "outDir": "./dist/esm",
+    "rootDir": "./src",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": true
+  },
+  "include": ["./src/**/*"]
+}

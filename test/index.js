@@ -2,19 +2,20 @@
  * Created by Samuel on 6/4/2016.
  */
 
-const test = require('tape');
+import test from 'tape';
 // Dropping uuid to maintain Node 14 testing compatibility
 // const uuid = require('uuid');
-const { uuidv7 } = require('uuidv7');
-const { constants, generate, createTranslator } = require('../dist/index');
-const { validateUUID } = require('../dist/validate');
+import { uuidv7 } from 'uuidv7';
+import { constants, generate, createTranslator } from '../dist/index.js';
+import { validateUUID } from '../dist/validate.js';
+import crypto from 'node:crypto';
 
 // Node 18 workaround?
 if (globalThis.crypto === undefined) {
-  globalThis.crypto = require('node:crypto');
+  globalThis.crypto = crypto;
 }
 
-const uuid25Examples = require('./uuid25examples');
+import uuid25Examples from './uuid25examples.js';
 
 const b90 = createTranslator(constants.cookieBase90);
 const b58 = createTranslator(constants.flickrBase58);
