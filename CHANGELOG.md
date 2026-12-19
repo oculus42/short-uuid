@@ -2,6 +2,23 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 
+## 7.0.0
+
+### Major Changes
+
+- 42dc556: Dropped build/test support for Node 14, 16, 18, and <20.19.0.
+  Added Node 26. Older Node versions are years out of date.
+  
+  Merged PR containing tsdown which requires Node 20.19.0 or later.
+  
+  Updated dev tooling to resolve package vulnerabilities.
+  
+  Added changeset to better manage the CHANGELOG.md file.
+
+### Patch Changes
+
+- 42dc556: Fixed `toUUID` to reject IDs that exceed 128 bits instead of silently truncating them
+
 ## 6.0.3 - 2025-12-01
 ### Changed
 - Fixed TypeScript definitions
