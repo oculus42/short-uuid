@@ -245,7 +245,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - Remove the pre-built `.b58` library so we don't waste resources.
 - Remove `.toHex()` and `.fromHex()` from the translators. Use `any-base` directly if needed.
 
-## 1.0.0 - 2016-06-10
+## [1.0.0] - 2016-06-10
 ### Added
 - Provide `.new()` to create a translator.
 - Provide `.constants` for useful alphabets
