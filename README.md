@@ -142,6 +142,29 @@ const translator = createTranslator(constants.flickrBase58, {
 translator.generate(); // mhvXdrZT4jP5T8vBxuvm75
 ```
 
+## Releasing with Changesets
+
+This project uses [Changesets](https://github.com/changesets/changesets) to keep
+versioning and `CHANGELOG.md` updates in the same step.
+
+1. Add a changeset for user-facing changes:
+
+   ```sh
+   npm run changeset
+   ```
+
+2. Prepare a release (bumps package versions and updates `CHANGELOG.md`):
+
+   ```sh
+   npm run version-packages
+   ```
+
+3. Publish the release:
+
+   ```sh
+   npm run release
+   ```
+
 ## Support
 
 short-uuid [6.x](https://github.com/oculus42/short-uuid/blob/v6.0.0/README.md)
