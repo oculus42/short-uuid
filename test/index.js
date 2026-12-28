@@ -336,7 +336,7 @@ test('Default generate quantity tests', (t) => {
 });
 
 test('Validate', (t) => {
-  t.plan(25);
+  t.plan(26);
 
   // Bad type
   t.notOk(b36.validate(100), 'only strings');
@@ -382,6 +382,7 @@ test('Validate', (t) => {
   t.notOk(b36.validate('0', true), 'uuid25 fails bad uuid');
   t.notOk(b58.validate('0', true), 'flickr fails bad uuid');
   t.notOk(b90.validate('0', true), 'cookie fails bad uuid');
+  t.notOk(b58.validate('ZZZZZZZZZZZZZZZZZZZZZZ', true), 'out-of-range id fails instead of throwing');
 });
 
 test('Create Translator', (t) => {
