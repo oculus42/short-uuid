@@ -32,12 +32,15 @@ const validate = (config:Config) => (shortId: SUUID, rigorous = false) => {
     ? shortId.length === config.maxLength
     : shortId.length <= config.maxLength;
   const isAlphabetSubset = isSubset(config.alphabet, shortId);
-  return isCorrectLength
-    && isAlphabetSubset
-    // Only validate if subset isconfirmed or any-base will throw error
-    && (rigorous
-      ? validateUUID(restoreUUID(config, shortId))
-      : true);
+  if (!isCorrectLength || !isAlphabetSubset) return false;
+  if (!rigorous) return true;
+  // An id can pass the length and alphabet checks yet decode to more than
+  // 128 bits, in which case restoreUUID throws; that is simply invalid.
+  try {
+    return validateUUID(restoreUUID(config, shortId));
+  } catch {
+    return false;
+  }
 };
 
 export default validate;
